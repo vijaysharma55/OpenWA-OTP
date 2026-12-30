@@ -2,11 +2,19 @@ services:
   - type: web
     name: openwa-otp
     runtime: node
-    plan: free
+    plan: starter
+    disk:
+      name: openwa-storage
+      mountPath: /var/data
+      sizeGB: 1
     buildCommand: pnpm install && pnpm build
     startCommand: pnpm start
     healthCheckPath: /health
     envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENWA_STORAGE_ROOT
+        value: /var/data
       - key: WHATSAPP_PROVIDER
         value: baileys
       - key: ADMIN_PASSWORD
