@@ -72,7 +72,7 @@ const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
 
 if (isProductionMissingPassword()) {
-  console.warn('[SECURITY WARNING] NODE_ENV=production but ADMIN_PASSWORD is not set.');
+  throw new Error('ADMIN_PASSWORD is required in production.');
 }
 
 const app = express();
