@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = path.resolve(process.env.OPENWA_STORAGE_ROOT || ROOT_DIR, 'data');
 const SECRET_PATH = path.join(DATA_DIR, '.jwt-secret');
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
@@ -71,8 +71,7 @@ export function isAdminPasswordConfigured() {
 }
 
 export function isProductionMissingPassword() {
-  // Admin login is now strictly opt-in: empty ADMIN_PASSWORD opens the dashboard directly.
-  return false;
+  return IS_PRODUCTION && !isAdminPasswordConfigured();
 }
 
 export function verifyAdminPassword(candidate) {
