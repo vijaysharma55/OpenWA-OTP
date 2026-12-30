@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "server:dev": "node --watch src/index.js"
+    "server:dev": "node --watch src/index.js",
+    "test": "node --test"
   },
   "keywords": [
     "whatsapp",

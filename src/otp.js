@@ -5,6 +5,7 @@ const DEFAULT_MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS || 5);
 
 // In-memory store keyed by `${appId}:${phone}` -> { hash, expiresAt, attempts }
 const otpStore = new Map();
+const otpHashSecret = crypto.randomBytes(32);
 // Recipient cooldown keyed by normalized phone -> nextAllowedTimestamp
 const recipientCooldowns = new Map();
 
@@ -128,7 +129,7 @@ export function startRecipientCooldown(phone, cooldownSeconds = 60) {
 }
 
 function hashOtp(appId, phone, otp) {
-  return crypto.createHash('sha256').update(`${appId}:${phone}:${otp}`).digest('hex');
+  return crypto.createHmac('sha256', otpHashSecret).update(`${appId}:${phone}:${otp}`).digest('hex');
 }
 
 function verifyHash(a, b) {
